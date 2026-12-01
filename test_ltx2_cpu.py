@@ -15,7 +15,7 @@ try:
     print(f"CUDA disponível: {torch.cuda.is_available()}")
     print(f"Device a ser usado: CPU\n")
 
-    model_path = "/home/nmaldaner/projetos/VideosDGX/ComfyUI/models/checkpoints/ltx-2-19b-distilled.safetensors"
+    model_path = "/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/checkpoints/ltx-2-19b-distilled.safetensors"
 
     print("Carregando modelo em CPU...")
     print("(Isso pode demorar vários minutos...)\n")

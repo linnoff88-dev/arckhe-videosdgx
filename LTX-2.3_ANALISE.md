@@ -5,7 +5,7 @@
 
 ## 1. O que já está instalado (LTX-2 19B)
 
-Em `/home/nmaldaner/projetos/VideosDGX/`:
+Em `/home/nmaldaner/projetos/arckhe-videosdgx/`:
 
 - Checkpoint `ComfyUI/models/checkpoints/ltx-2-19b-distilled.safetensors` — **41 GB**
 - Projeções `ltx-2-19b-dev-fp4_projections_only.safetensors` — 2,7 GB

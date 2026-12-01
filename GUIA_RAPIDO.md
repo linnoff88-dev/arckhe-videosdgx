@@ -68,7 +68,7 @@ kill -9 $(lsof -t -i:7860)
 ## 📂 ONDE ESTêO OS VÍDEOS?
 
 ```bash
-/home/nmaldaner/projetos/VideosDGX/ComfyUI/output/
+/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output/
 ```
 
 ## ⚠️ IMPORTANTE

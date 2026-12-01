@@ -65,7 +65,7 @@ Todos os componentes do plano foram implementados com sucesso.
 ## 🏗️ Estrutura Final
 
 ```
-VideosDGX/
+arckhe-videosdgx/
 ├── common/                      # Camada compartilhada
 │   ├── base.Dockerfile         # Base image (CUDA 12.3 + PyTorch)
 │   ├── api_base.py            # FastAPI framework

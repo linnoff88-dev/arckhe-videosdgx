@@ -9,7 +9,7 @@ def generate_video():
     print("=== Teste LTX-2 - Geraçêo Direta ===\n")
 
     # Configurações
-    model_path = "/home/nmaldaner/projetos/VideosDGX/ComfyUI/models/checkpoints/ltx-2-19b-distilled.safetensors"
+    model_path = "/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/checkpoints/ltx-2-19b-distilled.safetensors"
     prompt = "A cat walking on a beach at sunset, cARCKHÉtic camera movement, golden hour lighting"
     output_path = "test_video_ltx2.mp4"
 

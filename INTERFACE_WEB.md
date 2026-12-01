@@ -290,7 +290,7 @@ ERROR: [Errno 98] Address already in use
 2. Verifique logs do servidor web (terminal onde rodou)
 3. Verifique diretório de output:
    ```bash
-   ls -lh /home/nmaldaner/projetos/VideosDGX/ComfyUI/output/
+   ls -lh /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output/
    ```
 
 ### Jobs ficam em "Processando" para sempre

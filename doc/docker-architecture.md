@@ -20,7 +20,7 @@ Arquitetura containerizada para rodar 4 modelos de geraçêo de vídeo (LTX-2, W
 ## Estrutura do Projeto
 
 ```
-VideosDGX/
+arckhe-videosdgx/
 ├── docker-compose.yml          # Orquestraçêo dos 4 containers
 ├── .env                        # Variáveis de ambiente
 ├── common/                     # Código compartilhado

@@ -76,7 +76,7 @@ ComfyUI/output/PRIMEIRO_VIDEO_LTX2_OFICIAL_00001_.mp4
 ### Diretório de Outputs
 
 ```
-/home/nmaldaner/projetos/VideosDGX/ComfyUI/output/
+/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output/
 ```
 
 Todos os vídeos gerados aparecem aqui.
@@ -122,18 +122,18 @@ ComfyUI/models/text_encoders/gemma-3-12b-it-qat-q4_0-unquantized/
 ### ComfyUI
 
 ```
-/home/nmaldaner/projetos/VideosDGX/ComfyUI/
+/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/
 ```
 
 - **Interface**: http://localhost:8188
 - **API**: http://localhost:8188/api/prompt
 - **Custom Nodes**: ComfyUI-LTXVideo instalado
-- **Log**: /home/nmaldaner/projetos/VideosDGX/comfyui_server.log
+- **Log**: /home/nmaldaner/projetos/arckhe-videosdgx/comfyui_server.log
 
 ### Estrutura de Diretórios
 
 ```
-VideosDGX/
+arckhe-videosdgx/
 ├── ComfyUI/
 │   ├── models/
 │   │   ├── checkpoints/          ← LTX-2
@@ -190,7 +190,7 @@ ls -lh ComfyUI/models/text_encoders/
 rm ComfyUI/output/*.mp4  # CUIDADO!
 
 # Verificar espaço em disco
-df -h /home/nmaldaner/projetos/VideosDGX/
+df -h /home/nmaldaner/projetos/arckhe-videosdgx/
 ```
 
 ---

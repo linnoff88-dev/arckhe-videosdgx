@@ -202,7 +202,7 @@ ComfyUI/models/
 
 #### 2.1. Download do Modelo 5B
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/unet/
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/unet/
 huggingface-cli download Wan-AI/Wan2.2-TI2V-5B \
   --include "*.safetensors" \
   --local-dir-use-symlinks False \
@@ -214,7 +214,7 @@ mv wan22_5b_temp/*.safetensors wan2.2_ti2v_5b.safetensors
 
 #### 2.2. Download do VAE 2.2
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/vae/
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/vae/
 wget https://huggingface.co/wangkanai/wan22-vae/resolve/main/wan2.2_vae.safetensors
 ```
 
@@ -238,7 +238,7 @@ wget https://huggingface.co/wangkanai/wan22-vae/resolve/main/wan2.2_vae.safetens
 
 #### 3.1. Download dos Dual Models
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/unet/
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/unet/
 
 # Low Noise Expert
 huggingface-cli download Wan-AI/Wan2.2-T2V-A14B \

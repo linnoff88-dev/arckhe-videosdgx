@@ -244,7 +244,7 @@ python3 generate_video.py \
 ## 10. Roadmap de Teste
 
 ### Fase 1: Setup Básico (1-2h)
-1. Clonar repositório em `/home/nmaldaner/projetos/VideosDGX/SkyReels-V3`
+1. Clonar repositório em `/home/nmaldaner/projetos/arckhe-videosdgx/SkyReels-V3`
 2. Criar venv separado (Python 3.12)
 3. Instalar dependências (`requirements.txt`)
 4. Baixar modelos automáticos (Hugging Face)

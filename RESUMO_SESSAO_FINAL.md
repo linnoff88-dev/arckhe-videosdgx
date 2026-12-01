@@ -368,7 +368,7 @@ Dia 2 (2h):   [█████████░] 90% configuraçêo, 90% funcional
 ### Arquivos Importantes
 
 ```
-/home/nmaldaner/projetos/VideosDGX/
+/home/nmaldaner/projetos/arckhe-videosdgx/
 ├── README.md (650 linhas) ✅
 ├── CLAUDE.md (atualizado) ✅
 ├── STATUS_MEMORIA.md (569 linhas) ✅

@@ -20,8 +20,8 @@ import uuid
 app = FastAPI(title="LTX-2 Video Generator")
 
 # Configurações
-OUTPUT_DIR = Path("/home/nmaldaner/projetos/VideosDGX/ComfyUI/output")
-SCRIPT_PATH = Path("/home/nmaldaner/projetos/VideosDGX/gerar_video_ltx2.py")
+OUTPUT_DIR = Path("/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output")
+SCRIPT_PATH = Path("/home/nmaldaner/projetos/arckhe-videosdgx/gerar_video_ltx2.py")
 JOBS_FILE = Path("/tmp/ltx2_jobs.json")
 
 # Estado dos jobs

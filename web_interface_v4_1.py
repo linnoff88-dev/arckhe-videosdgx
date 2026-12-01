@@ -23,7 +23,7 @@ import uuid
 
 app = FastAPI(title="DGX Video Studio v4.1")
 
-OUTPUT_DIR     = Path("/home/nmaldaner/projetos/VideosDGX/ComfyUI/output")
+OUTPUT_DIR     = Path("/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output")
 BASE_DIR       = Path("/home/nmaldaner/projetos/VideosDGX")
 RESTART_SCRIPT = BASE_DIR / "reiniciar_comfyui.sh"
 JOBS_FILE      = Path("/tmp/dgx_jobs_v4_1.json")

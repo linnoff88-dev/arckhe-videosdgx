@@ -38,7 +38,7 @@ CUDA: 12.3
 ### Diretório Base
 
 ```bash
-/home/nmaldaner/projetos/VideosDGX/
+/home/nmaldaner/projetos/arckhe-videosdgx/
 ```
 
 ---
@@ -69,7 +69,7 @@ pip install sqlalchemy
 ### 2.2. Custom Nodes para LTX-2
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/custom_nodes
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/custom_nodes
 
 # ComfyUI-LTXVideo (ESSENCIAL)
 git clone https://github.com/Lightricks/ComfyUI-LTXVideo.git
@@ -86,7 +86,7 @@ pip install -r requirements.txt
 ### 2.3. Iniciar ComfyUI
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI
 source ../comfyui-env/bin/activate
 python main.py --listen 0.0.0.0 --port 8188
 
@@ -128,7 +128,7 @@ ComfyUI/models/
 #### Modelo Principal (LTX-2 19B)
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/checkpoints
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/checkpoints
 
 # Download via wget
 wget https://huggingface.co/Lightricks/LTX-Video/resolve/main/ltx-video-2b-v0.9.1.safetensors
@@ -142,7 +142,7 @@ huggingface-cli download Lightricks/LTX-Video ltx-video-2b-v0.9.1.safetensors
 #### Text Encoder (Gemma 3 QAT) - **CRÍTICO**
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/text_encoders
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/text_encoders
 
 # IMPORTANTE: Aceitar termos no HuggingFace primeiro!
 # https://huggingface.co/google/gemma-3-12b-it-qat-q4_0-unquantized
@@ -167,7 +167,7 @@ ls -lh gemma-3-12b-it-qat-q4_0-unquantized/
 #### VAE e Projeções
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/vae
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/vae
 wget https://huggingface.co/Lightricks/LTX-Video/resolve/main/ltx_audio_vae_bf16.safetensors
 mv ltx_audio_vae_bf16.safetensors LTX2_audio_vae_bf16.safetensors
 
@@ -311,7 +311,7 @@ source ../comfyui-env/bin/activate
 # ... (parar ComfyUI)
 
 # Reiniciar ComfyUI
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI
 source ../comfyui-env/bin/activate  # ESTA LINHA É CRÍTICA
 nohup python main.py --listen 0.0.0.0 --port 8188 > ../comfyui_server.log 2>&1 &
 ```
@@ -323,7 +323,7 @@ nohup python main.py --listen 0.0.0.0 --port 8188 > ../comfyui_server.log 2>&1 &
 ### Diretório Completo
 
 ```
-/home/nmaldaner/projetos/VideosDGX/
+/home/nmaldaner/projetos/arckhe-videosdgx/
 ├── ComfyUI/                           # ComfyUI instalaçêo
 │   ├── main.py
 │   ├── custom_nodes/
@@ -360,7 +360,7 @@ nohup python main.py --listen 0.0.0.0 --port 8188 > ../comfyui_server.log 2>&1 &
 
 **Propósito:** Gerar vídeos via linha de comando
 
-**Localizaçêo:** `/home/nmaldaner/projetos/VideosDGX/gerar_video_ltx2.py`
+**Localizaçêo:** `/home/nmaldaner/projetos/arckhe-videosdgx/gerar_video_ltx2.py`
 
 **Uso:**
 ```bash
@@ -391,7 +391,7 @@ nohup python main.py --listen 0.0.0.0 --port 8188 > ../comfyui_server.log 2>&1 &
 
 **Propósito:** Reiniciar ComfyUI e limpar estado CUDA
 
-**Localizaçêo:** `/home/nmaldaner/projetos/VideosDGX/reiniciar_comfyui.sh`
+**Localizaçêo:** `/home/nmaldaner/projetos/arckhe-videosdgx/reiniciar_comfyui.sh`
 
 **Uso:**
 ```bash
@@ -413,7 +413,7 @@ nohup python main.py --listen 0.0.0.0 --port 8188 > ../comfyui_server.log 2>&1 &
 
 **Propósito:** Interface web com auto-restart
 
-**Localizaçêo:** `/home/nmaldaner/projetos/VideosDGX/web_interface_v3.py`
+**Localizaçêo:** `/home/nmaldaner/projetos/arckhe-videosdgx/web_interface_v3.py`
 
 **Uso:**
 ```bash
@@ -656,7 +656,7 @@ python3 -c "import torch; torch.cuda.empty_cache()"
 ### Atualizar ComfyUI e custom nodes
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI
 
 # Atualizar ComfyUI
 git pull

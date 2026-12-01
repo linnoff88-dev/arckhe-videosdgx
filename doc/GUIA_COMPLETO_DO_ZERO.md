@@ -310,7 +310,7 @@ pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
 #### Download via wget (recomendado)
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models
 
 # Checkpoint
 cd checkpoints/
@@ -333,7 +333,7 @@ wget https://huggingface.co/Lightricks/LTX-Video/resolve/main/LTX2_audio_vae_bf1
 #### Custom Node LTX-Video
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/custom_nodes
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/custom_nodes
 git clone https://github.com/Lightricks/ComfyUI-LTXVideo.git
 
 # Instalar dependências do node
@@ -353,14 +353,14 @@ pip install -r requirements.txt
 
 **Wan 2.2 5B (T2V + I2V):**
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/unet/
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/unet/
 wget https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/wan2.2_ti2v_5B_fp16.safetensors
 # Tamanho: 9.4 GB
 ```
 
 **Wan 2.2 14B MoE (Dual-Expert T2V):**
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/unet/
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/unet/
 
 # High Noise Expert
 wget https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors
@@ -373,14 +373,14 @@ wget https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/wa
 
 **VAE (compartilhado entre 5B e 14B):**
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/vae/
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/vae/
 wget https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/wan2.2_vae.safetensors
 # Tamanho: 1.4 GB
 ```
 
 **Text Encoder (compartilhado):**
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/models/text_encoders/
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/models/text_encoders/
 wget https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/models_t5_umt5-xxl-enc-bf16.pth
 # Tamanho: 11 GB
 ```
@@ -390,7 +390,7 @@ wget https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/mo
 #### Custom Node WanVideo
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/custom_nodes
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/custom_nodes
 git clone https://github.com/kijai/ComfyUI-WanVideoKsampler.git
 
 cd ComfyUI-WanVideoKsampler
@@ -417,7 +417,7 @@ Com 1.7 TB livre, há espaço de sobra.
 ### 7.1 Custom Nodes Essenciais
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/custom_nodes
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/custom_nodes
 
 # 1. LTX-Video (obrigatório para LTX-2)
 git clone https://github.com/Lightricks/ComfyUI-LTXVideo.git
@@ -435,7 +435,7 @@ git clone https://github.com/ltdrdata/ComfyUI-Manager.git
 ### 7.2 Instalar Dependências de Cada Node
 
 ```bash
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI/custom_nodes
+cd /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/custom_nodes
 
 # Para cada node que tenha requirements.txt:
 for dir in */; do
@@ -841,7 +841,7 @@ doc/
 ### 12.2 Scripts Principais
 
 ```
-/home/nmaldaner/projetos/VideosDGX/
+/home/nmaldaner/projetos/arckhe-videosdgx/
 ├── gerar_video_ltx2.py                  # LTX-2 T2V CLI
 ├── gerar_video_ltx2_i2v.py              # LTX-2 I2V CLI
 ├── gerar_video_wan22_5b.py              # Wan 5B T2V CLI
@@ -897,12 +897,12 @@ cp /tmp/dgx_jobs_v4_2.json ~/backup/jobs_$(date +%Y%m%d).json
 
 # Workflows personalizados
 tar -czf ~/backup/workflows_$(date +%Y%m%d).tar.gz \
-  /home/nmaldaner/projetos/VideosDGX/workflow_*.json
+  /home/nmaldaner/projetos/arckhe-videosdgx/workflow_*.json
 
 # Scripts CLI
 tar -czf ~/backup/scripts_$(date +%Y%m%d).tar.gz \
-  /home/nmaldaner/projetos/VideosDGX/gerar_video_*.py \
-  /home/nmaldaner/projetos/VideosDGX/web_interface_v4_2.py
+  /home/nmaldaner/projetos/arckhe-videosdgx/gerar_video_*.py \
+  /home/nmaldaner/projetos/arckhe-videosdgx/web_interface_v4_2.py
 ```
 
 ---

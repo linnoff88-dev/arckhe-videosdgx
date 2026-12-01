@@ -133,12 +133,12 @@ Exemplo:
 
 ### Acompanhar Geraçêo em Tempo Real
 ```bash
-tail -f /home/nmaldaner/projetos/VideosDGX/comfyui_server.log
+tail -f /home/nmaldaner/projetos/arckhe-videosdgx/comfyui_server.log
 ```
 
 ### Verificar Vídeos Gerados
 ```bash
-ls -lht /home/nmaldaner/projetos/VideosDGX/ComfyUI/output/ | head -10
+ls -lht /home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output/ | head -10
 ```
 
 ### Interface Web
@@ -244,4 +244,4 @@ done
 
 - **Documentaçêo completa**: `PRIMEIRO_VIDEO_SUCESSO.md`
 - **Workflow detalhado**: `submit_workflow_final.py`
-- **Logs**: `/home/nmaldaner/projetos/VideosDGX/comfyui_server.log`
+- **Logs**: `/home/nmaldaner/projetos/arckhe-videosdgx/comfyui_server.log`

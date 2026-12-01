@@ -147,7 +147,7 @@ SkyReels pode:
 
 #### Estrutura de Diretórios Proposta
 ```
-/home/nmaldaner/projetos/VideosDGX/
+/home/nmaldaner/projetos/arckhe-videosdgx/
 ├── ComfyUI/                    # Intocado
 │   ├── models/                 # Modelos atuais
 │   └── custom_nodes/           # LTX, Wan
@@ -347,7 +347,7 @@ ls -lh outputs/
 - [ ] Documentar limitações
 
 **SE testes negativos OU muitos crashes:**
-- [ ] Arquivar em `projetos/VideosDGX/archived/SkyReels-V3/`
+- [ ] Arquivar em `projetos/arckhe-videosdgx/archived/SkyReels-V3/`
 - [ ] Esperar próxima versêo (2-3 meses)
 - [ ] Manter apenas modelos atuais
 
@@ -403,8 +403,8 @@ nohup python3 web_interface_v4_2.py >> web_v4_2.log 2>&1 &
 deactivate
 
 # 2. Remover diretório
-rm -rf /home/nmaldaner/projetos/VideosDGX/SkyReels-V3
-rm -rf /home/nmaldaner/projetos/VideosDGX/skyreels-env
+rm -rf /home/nmaldaner/projetos/arckhe-videosdgx/SkyReels-V3
+rm -rf /home/nmaldaner/projetos/arckhe-videosdgx/skyreels-env
 
 # 3. Liberar espaço dos modelos (se baixados)
 rm -rf ~/.cache/huggingface/hub/models--SkyworkAI--*

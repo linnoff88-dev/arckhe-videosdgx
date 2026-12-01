@@ -173,7 +173,7 @@ tail -50 comfyui_server.log
 
 ```bash
 # Diretório
-/home/nmaldaner/projetos/VideosDGX/ComfyUI/output/
+/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output/
 
 # Formato dos nomes
 web_{job_id}_00001_.mp4

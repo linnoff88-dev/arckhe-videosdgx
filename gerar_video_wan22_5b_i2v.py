@@ -7,7 +7,7 @@ import argparse, json, requests, sys, uuid
 from pathlib import Path
 
 COMFYUI_URL = "http://127.0.0.1:8188"
-OUTPUT_DIR  = Path("/home/nmaldaner/projetos/VideosDGX/ComfyUI/output")
+OUTPUT_DIR  = Path("/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output")
 
 
 def upload_image(image_path: str) -> str:

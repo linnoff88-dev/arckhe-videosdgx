@@ -78,7 +78,7 @@ Usuário: "atualize o git e o readme"
 
 **00:16** - Verificaçêo de arquivos existentes
 ```bash
-ls -la /home/nmaldaner/projetos/VideosDGX/README.md
+ls -la /home/nmaldaner/projetos/arckhe-videosdgx/README.md
 # Resultado: Arquivo existe (11484 bytes)
 
 # Outros arquivos .md encontrados:

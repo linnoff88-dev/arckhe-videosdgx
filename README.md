@@ -633,7 +633,7 @@ docker-compose restart ltx2
 ## ê°Å¸âÅ¡ Estrutura de Arquivos
 
 ```
-VideosDGX/
+arckhe-videosdgx/
 ê¢âÅê¢ââ¬ê¢ââ¬ common/                    # CêÂ³digo compartilhado (Docker)
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ base.Dockerfile        # Base image com CUDA + PyTorch
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ api_base.py            # Framework FastAPI

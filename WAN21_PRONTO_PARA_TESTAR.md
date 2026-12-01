@@ -179,7 +179,7 @@ tail -50 comfyui_server.log
 ## 📂 Onde os Vídeos Sêo Salvos
 
 ```bash
-/home/nmaldaner/projetos/VideosDGX/ComfyUI/output/
+/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output/
 
 # Listar vídeos Wan 2.1
 ls -lht ComfyUI/output/wan21_video_*.mp4

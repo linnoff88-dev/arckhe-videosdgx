@@ -24,7 +24,7 @@
 | Python | 3.12.3 |
 | PyTorch | 2.10.0+cu130 |
 | CUDA | 13.0 |
-| Ambiente virtual | `comfyui-env` (venv em `/home/nmaldaner/projetos/VideosDGX/`) |
+| Ambiente virtual | `comfyui-env` (venv em `/home/nmaldaner/projetos/arckhe-videosdgx/`) |
 | Backend de inferência | **ComfyUI** (oficial NVIDIA) |
 
 ---
@@ -175,7 +175,7 @@ http://localhost:7862
 
 ## 9. Output
 
-- **Diretório:** `/home/nmaldaner/projetos/VideosDGX/ComfyUI/output/`
+- **Diretório:** `/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output/`
 - **Total de vídeos gerados:** 14 arquivos `.mp4`
 - **Naming:** `web_{modelo}_{job_id}_{n}.mp4`
 - **Último vídeo:** `web_wan22_5b_i2v_4efcde4a_00001.mp4` (976 KB · 18/02 19:29)

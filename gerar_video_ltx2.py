@@ -16,7 +16,7 @@ from pathlib import Path
 
 # Configuraçêo padrêo
 COMFYUI_API = "http://localhost:8188/prompt"
-OUTPUT_DIR = Path("/home/nmaldaner/projetos/VideosDGX/ComfyUI/output")
+OUTPUT_DIR = Path("/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output")
 GEMMA_PATH = "gemma-3-12b-it-qat-q4_0-unquantized/model-00001-of-00005.safetensors"
 LTX_PATH = "ltx-2-19b-distilled.safetensors"
 
@@ -341,7 +341,7 @@ def main():
         print(f"   Arquivo: {args.output}_*.mp4")
 
         print(f"\n📊 Monitorar:")
-        print(f"   tail -f /home/nmaldaner/projetos/VideosDGX/comfyui_server.log")
+        print(f"   tail -f /home/nmaldaner/projetos/arckhe-videosdgx/comfyui_server.log")
         print(f"   http://localhost:8188")
 
     except Exception as e:

@@ -139,7 +139,7 @@ ls -lh ComfyUI/models/unet/wan2.2*
 ls -lh ComfyUI/models/vae/wan2.2*
 
 # Progresso do download 5B
-tail -f /tmp/claude-1000/-home-nmaldaner-projetos-VideosDGX/tasks/be8f2f7.output
+tail -f /tmp/claude-1000/-home-nmaldaner-projetos-arckhe-videosdgx/tasks/be8f2f7.output
 
 # Verificar espaço em disco
 df -h /home/nmaldaner/projetos/VideosDGX

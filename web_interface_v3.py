@@ -21,10 +21,10 @@ import signal
 app = FastAPI(title="LTX-2 Video Generator v3")
 
 # Configurações
-OUTPUT_DIR = Path("/home/nmaldaner/projetos/VideosDGX/ComfyUI/output")
-SCRIPT_PATH = Path("/home/nmaldaner/projetos/VideosDGX/gerar_video_ltx2.py")
+OUTPUT_DIR = Path("/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output")
+SCRIPT_PATH = Path("/home/nmaldaner/projetos/arckhe-videosdgx/gerar_video_ltx2.py")
 JOBS_FILE = Path("/tmp/ltx2_jobs_v3.json")
-RESTART_SCRIPT = Path("/home/nmaldaner/projetos/VideosDGX/reiniciar_comfyui.sh")
+RESTART_SCRIPT = Path("/home/nmaldaner/projetos/arckhe-videosdgx/reiniciar_comfyui.sh")
 JOB_TIMEOUT = 600  # 10 minutos
 
 # Estado dos jobs

@@ -18,7 +18,7 @@ sleep 1
 # Reiniciar ComfyUI
 echo ""
 echo "3️⃣ Reiniciando ComfyUI..."
-cd /home/nmaldaner/projetos/VideosDGX/ComfyUI
+cd /home/nmaldaner/projetos/arckhe-VideosDGX/ComfyUI
 source ../comfyui-env/bin/activate
 nohup python main.py --listen 0.0.0.0 --port 8188 --highvram > ../comfyui_server.log 2>&1 &
 COMFYUI_PID=$!
@@ -32,10 +32,10 @@ if ps -p $COMFYUI_PID > /dev/null; then
     echo ""
     echo "🌐 Acesse: http://localhost:8188"
     echo ""
-    echo "📝 Log: tail -f /home/nmaldaner/projetos/VideosDGX/comfyui_server.log"
+    echo "📝 Log: tail -f /home/nmaldaner/projetos/arckhe-VideosDGX/comfyui_server.log"
 else
     echo "   ❌ Erro ao iniciar ComfyUI"
-    echo "   Veja o log: tail -50 /home/nmaldaner/projetos/VideosDGX/comfyui_server.log"
+    echo "   Veja o log: tail -50 /home/nmaldaner/projetos/arckhe-VideosDGX/comfyui_server.log"
 fi
 
 echo ""

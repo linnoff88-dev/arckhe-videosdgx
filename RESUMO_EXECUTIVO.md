@@ -37,7 +37,7 @@ cd /home/nmaldaner/projetos/VideosDGX
 
 **Vídeos aparecem em:**
 ```
-/home/nmaldaner/projetos/VideosDGX/ComfyUI/output/
+/home/nmaldaner/projetos/arckhe-videosdgx/ComfyUI/output/
 ```
 
 ---
@@ -185,13 +185,13 @@ Demonstre capacidades de IA generativa, eduque sobre limitações e possibilidad
 
 ### Documentaçêo Local
 ```
-/home/nmaldaner/projetos/VideosDGX/PRIMEIRO_VIDEO_SUCESSO.md
-/home/nmaldaner/projetos/VideosDGX/README_GERAR_VIDEOS.md
+/home/nmaldaner/projetos/arckhe-videosdgx/PRIMEIRO_VIDEO_SUCESSO.md
+/home/nmaldaner/projetos/arckhe-videosdgx/README_GERAR_VIDEOS.md
 ```
 
 ### Logs e Debug
 ```
-/home/nmaldaner/projetos/VideosDGX/comfyui_server.log
+/home/nmaldaner/projetos/arckhe-videosdgx/comfyui_server.log
 ```
 
 ### Interface Web
