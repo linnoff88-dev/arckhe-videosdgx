@@ -1,84 +1,86 @@
-ï»¿# VideosDGX - Docker Multi-Container para Video LLMs
+[![arckhe-videosdgx — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-videosdgx/)
 
-Infraestrutura containerizada para rodar modelos de geraêÂ§êÂ£o de vêÂ­deo no DGX Spark 2026.
+# VideosDGX - Docker Multi-Container para Video LLMs
 
-## ê°Å¸ââ¹ VisêÂ£o Geral
+Infraestrutura containerizada para rodar modelos de geração de vídeo no DGX Spark 2026.
 
-Este projeto fornece uma arquitetura Docker multi-container para executar 4 modelos de geraêÂ§êÂ£o de vêÂ­deo:
+## 📋 Visão Geral
 
-- **LTX-2**: GeraêÂ§êÂ£o completa de vêÂ­deo + êÂ¡udio (FP4, ~25-30GB)
-- **Wan 2.1**: Modelo versêÂ¡til de 14B parêÂ¢metros (FP8, ~28-32GB)
-- **MAGI-1**: Modelo autoregressive para vêÂ­deos longos (FP4, ~20-25GB)
+Este projeto fornece uma arquitetura Docker multi-container para executar 4 modelos de geração de vídeo:
+
+- **LTX-2**: Geração completa de vídeo + áudio (FP4, ~25-30GB)
+- **Wan 2.1**: Modelo versátil de 14B parâmetros (FP8, ~28-32GB)
+- **MAGI-1**: Modelo autoregressive para vídeos longos (FP4, ~20-25GB)
 - **Waver 1.0**: Modelo leve para batch generation (FP8, ~15-18GB)
 
-## ê°Å¸Å½Â¯ Status Atual (2026-02-16)
+## 🎯 Status Atual (2026-02-16)
 
-### ê¢Åâ¦ Funcionando
+### ✅ Funcionando
 
-- ê¢Åâ¦ **Docker Containers**: Todos os 4 containers (ltx2, wan21, magi1, waver) estêÂ£o UP e respondendo
-- ê¢Åâ¦ **APIs REST**: Endpoints /health retornando status saudêÂ¡vel em todas as portas (8001-8004)
-- ê¢Åâ¦ **Job Submission**: Jobs de geraêÂ§êÂ£o de vêÂ­deo aceitos com sucesso por todos os modelos
-- ê¢Åâ¦ **Modelos Baixados**:
+- ✅ **Docker Containers**: Todos os 4 containers (ltx2, wan21, magi1, waver) estão UP e respondendo
+- ✅ **APIs REST**: Endpoints /health retornando status saudável em todas as portas (8001-8004)
+- ✅ **Job Submission**: Jobs de geração de vídeo aceitos com sucesso por todos os modelos
+- ✅ **Modelos Baixados**:
   - LTX-2: 293GB completo (checkpoint 41GB + Gemma FP8 6GB + projections 2.7GB + audio VAE 208MB)
   - Wan 2.1: 65GB completo (modelo montado de 6 shards)
   - MAGI-1: Download em andamento
-  - Waver: DisponêÂ­vel no Docker volume
+  - Waver: Disponível no Docker volume
 
-### ê¢Å¡Â ê¯Â¸Â Issues Conhecidos
+### ⚠️ Issues Conhecidos
 
-1. **LTX-2**: Carregamento iniciou mas travou em 50% (4/8 shards) - possêÂ­vel timeout ou OOM
-2. **Wan 2.1 & Waver**: Erro `torch.xpu` AttributeError durante inicializaêÂ§êÂ£o (relacionado a ARM64 + CUDA)
-3. **MAGI-1**: Erro de configuraêÂ§êÂ£o - falta `model_type` no config.json
-4. **CUDA Memory**: Sistema host com 117GB/120GB VRAM jêÂ¡ alocados, impedindo testes locais
+1. **LTX-2**: Carregamento iniciou mas travou em 50% (4/8 shards) - possível timeout ou OOM
+2. **Wan 2.1 & Waver**: Erro `torch.xpu` AttributeError durante inicialização (relacionado a ARM64 + CUDA)
+3. **MAGI-1**: Erro de configuração - falta `model_type` no config.json
+4. **CUDA Memory**: Sistema host com 117GB/120GB VRAM já alocados, impedindo testes locais
 
-### ê°Å¸âÂ Scripts de Teste DisponêÂ­veis
+### 📁 Scripts de Teste Disponíveis
 
-- `generate_all_videos.py`: Submete jobs de geraêÂ§êÂ£o para todos os 4 modelos simultaneamente
+- `generate_all_videos.py`: Submete jobs de geração para todos os 4 modelos simultaneamente
 - `check_jobs_status.py`: Monitora status dos jobs em loop (10s de intervalo, 10min timeout)
 - `test_ltx2_direct.py`: Testa LTX-2 via API Python direta (ltx_pipelines)
 - `test_ltx2_cpu.py`: Teste de fallback em CPU (extremamente lento)
 
-### CaracterêÂ­sticas
+### Características
 
-- ê¢Åâ¦ Isolamento por container (controle granular)
-- ê¢Åâ¦ APIs REST completas para cada modelo
-- ê¢Åâ¦ Carregamento sob demanda (lazy loading)
-- ê¢Åâ¦ QuantizaêÂ§êÂ£o otimizada (FP4/FP8)
-- ê¢Åâ¦ Gerenciamento de fila de jobs
-- ê¢Åâ¦ Health checks e mêÂ©tricas
-- ê¢Åâ¦ Volumes persistentes para modelos e outputs
+- ✅ Isolamento por container (controle granular)
+- ✅ APIs REST completas para cada modelo
+- ✅ Carregamento sob demanda (lazy loading)
+- ✅ Quantização otimizada (FP4/FP8)
+- ✅ Gerenciamento de fila de jobs
+- ✅ Health checks e métricas
+- ✅ Volumes persistentes para modelos e outputs
 
-## ê°Å¸Ââê¯Â¸Â Arquitetura
+## 🏗️ Arquitetura
 
 ```
-ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
-ê¢ââ                    DGX Spark 2026                       ê¢ââ
-ê¢ââ              128GB Unified Memory + Blackwell           ê¢ââ
-ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
-ê¢ââ  LTX-2      ê¢ââ  Wan 2.1    ê¢ââ  MAGI-1     ê¢ââ  Waver 1.0   ê¢ââ
-ê¢ââ  :8001      ê¢ââ  :8002      ê¢ââ  :8003      ê¢ââ  :8004       ê¢ââ
-ê¢ââ  FP4        ê¢ââ  FP8        ê¢ââ  FP4        ê¢ââ  FP8         ê¢ââ
-ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ´ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ´ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ´ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
-         ê¢ââ              ê¢ââ              ê¢ââ              ê¢ââ
-         ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ´ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ´ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
-                          ê¢ââ
-                   ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ´ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ
-                   ê¢ââ   Volumes   ê¢ââ
-                   ê¢âÅê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âÂ¤
-                   ê¢ââ   models/   ê¢ââ
-                   ê¢ââ   outputs/  ê¢ââ
-                   ê¢ââê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢ââ¬ê¢âË
+┌─────────────────────────────────────────────────────────┐
+│                    DGX Spark 2026                       │
+│              128GB Unified Memory + Blackwell           │
+├─────────────┬─────────────┬─────────────┬──────────────┤
+│  LTX-2      │  Wan 2.1    │  MAGI-1     │  Waver 1.0   │
+│  :8001      │  :8002      │  :8003      │  :8004       │
+│  FP4        │  FP8        │  FP4        │  FP8         │
+└─────────────┴─────────────┴─────────────┴──────────────┘
+         │              │              │              │
+         └──────────────┴──────────────┴──────────────┘
+                          │
+                   ┌──────┴──────┐
+                   │   Volumes   │
+                   ├─────────────┤
+                   │   models/   │
+                   │   outputs/  │
+                   └─────────────┘
 ```
 
-## ê°Å¸Å¡â¬ Quick Start
+## 🚀 Quick Start
 
-### PrêÂ©-requisitos
+### Pré-requisitos
 
 - Docker Engine 24.0+
 - Docker Compose 2.20+
 - NVIDIA Docker Runtime
 - GPU com suporte CUDA 12.3+
-- ~100GB de espaêÂ§o em disco (para modelos)
+- ~100GB de espaço em disco (para modelos)
 
 ### 1. Build da Base Image
 
@@ -112,7 +114,7 @@ huggingface-cli download Lightricks/LTX-Video --local-dir /var/lib/docker/volume
 docker-compose build
 ```
 
-### 4. Iniciar os ServiêÂ§os
+### 4. Iniciar os Serviços
 
 ```bash
 docker-compose up -d
@@ -124,17 +126,17 @@ docker-compose up -d
 ./scripts/health_check.py
 ```
 
-SaêÂ­da esperada:
+Saída esperada:
 
 ```
 =========================================
 VideosDGX - Health Check
 =========================================
 
-ê¢âÂ LTX-2
+● LTX-2
    Status:      Online
    Endpoint:    http://localhost:8001
-   Modelo:      NêÂ£o carregado
+   Modelo:      Não carregado
    GPU Memory:  0.5GB / 128GB
    CPU Memory:  0.8GB / 128GB
    Queue:       0 jobs
@@ -142,26 +144,26 @@ VideosDGX - Health Check
 ...
 ```
 
-## ê°Å¸âÂ¡ Uso das APIs
+## 📡 Uso das APIs
 
-Todas as APIs seguem o mesmo padrêÂ£o REST.
+Todas as APIs seguem o mesmo padrão REST.
 
-### Endpoints DisponêÂ­veis
+### Endpoints Disponíveis
 
-| Endpoint | MêÂ©todo | DescriêÂ§êÂ£o |
+| Endpoint | Método | Descrição |
 |----------|--------|-----------|
-| `/` | GET | InformaêÂ§êÂµes gerais da API |
-| `/health` | GET | Health check bêÂ¡sico |
-| `/ready` | GET | Verifica se modelo estêÂ¡ carregado |
-| `/info` | GET | InformaêÂ§êÂµes detalhadas (sistema + modelo) |
-| `/generate` | POST | Gera vêÂ­deo a partir de prompt |
-| `/unload` | POST | Descarrega modelo da memêÂ³ria |
+| `/` | GET | Informações gerais da API |
+| `/health` | GET | Health check básico |
+| `/ready` | GET | Verifica se modelo está carregado |
+| `/info` | GET | Informações detalhadas (sistema + modelo) |
+| `/generate` | POST | Gera vídeo a partir de prompt |
+| `/unload` | POST | Descarrega modelo da memória |
 | `/queue/status` | GET | Status da fila de jobs |
-| `/jobs/{job_id}` | GET | Status de um job especêÂ­fico |
-| `/jobs/{job_id}/download` | GET | Download do vêÂ­deo gerado |
-| `/metrics` | GET | MêÂ©tricas de performance |
+| `/jobs/{job_id}` | GET | Status de um job específico |
+| `/jobs/{job_id}/download` | GET | Download do vídeo gerado |
+| `/metrics` | GET | Métricas de performance |
 
-### Exemplo: Gerar VêÂ­deo
+### Exemplo: Gerar Vídeo
 
 ```bash
 # LTX-2 (porta 8001)
@@ -213,7 +215,7 @@ Resposta (em processamento):
 }
 ```
 
-### Download do VêÂ­deo
+### Download do Vídeo
 
 ```bash
 # Quando status = "completed"
@@ -222,9 +224,9 @@ curl -O http://localhost:8001/jobs/ltx2-abc12345/download
 
 Ou acesse diretamente no navegador: `http://localhost:8001/jobs/ltx2-abc12345/download`
 
-## ê°Å¸âÂ§ ConfiguraêÂ§êÂ£o
+## 🔧 Configuração
 
-### VariêÂ¡veis de Ambiente (.env)
+### Variáveis de Ambiente (.env)
 
 ```bash
 # Auto-unload: minutos de inatividade antes de descarregar modelo
@@ -235,7 +237,7 @@ AUTO_UNLOAD_MINUTES=30
 LOG_LEVEL=INFO
 ```
 
-### Portas dos ServiêÂ§os
+### Portas dos Serviços
 
 | Modelo | Porta | Endpoint |
 |--------|-------|----------|
@@ -244,7 +246,7 @@ LOG_LEVEL=INFO
 | MAGI-1 | 8003 | http://localhost:8003 |
 | Waver 1.0 | 8004 | http://localhost:8004 |
 
-## ê°Å¸âÅ  Monitoramento
+## 📊 Monitoramento
 
 ### Health Check
 
@@ -266,7 +268,7 @@ Testar apenas um modelo:
 ./scripts/benchmark.py --model ltx2
 ```
 
-Teste rêÂ¡pido:
+Teste rápido:
 
 ```bash
 ./scripts/benchmark.py --quick
@@ -278,10 +280,10 @@ Teste rêÂ¡pido:
 # Todos os containers
 docker-compose logs -f
 
-# Container especêÂ­fico
+# Container específico
 docker-compose logs -f ltx2
 
-# êÅ¡ltimas 100 linhas
+# Últimas 100 linhas
 docker-compose logs --tail=100 wan21
 ```
 
@@ -299,20 +301,20 @@ docker volume inspect videosdgx_models
 docker volume inspect videosdgx_outputs
 ```
 
-## ê°Å¸Å½Â¯ Gerenciamento de MemêÂ³ria
+## 🎯 Gerenciamento de Memória
 
-### EstratêÂ©gia de Carregamento
+### Estratégia de Carregamento
 
-1. **Container inicia**: API pronta, modelo NêÆO carregado (~500MB RAM)
-2. **Primeira requisiêÂ§êÂ£o**: Modelo carregado automaticamente
-3. **RequisiêÂ§êÂµes subsequentes**: Modelo jêÂ¡ em memêÂ³ria (rêÂ¡pido)
-4. **Auto-unload**: ApêÂ³s X minutos de inatividade (configurêÂ¡vel)
+1. **Container inicia**: API pronta, modelo NÃO carregado (~500MB RAM)
+2. **Primeira requisição**: Modelo carregado automaticamente
+3. **Requisições subsequentes**: Modelo já em memória (rápido)
+4. **Auto-unload**: Após X minutos de inatividade (configurável)
 
-### Estimativa de MemêÂ³ria
+### Estimativa de Memória
 
-Com 128GB de memêÂ³ria unificada:
+Com 128GB de memória unificada:
 
-| Modelo | QuantizaêÂ§êÂ£o | MemêÂ³ria | Tempo de Carga |
+| Modelo | Quantização | Memória | Tempo de Carga |
 |--------|-------------|---------|----------------|
 | LTX-2 | FP4 | ~25-30GB | ~60-90s |
 | Wan 2.1 | FP8 | ~28-32GB | ~70-100s |
@@ -341,26 +343,26 @@ Resposta:
 }
 ```
 
-## ê°Å¸ââ Abordagens Alternativas
+## 🔄 Abordagens Alternativas
 
-AlêÂ©m da arquitetura Docker, este projeto inclui duas abordagens alternativas configuradas:
+Além da arquitetura Docker, este projeto inclui duas abordagens alternativas configuradas:
 
 ### ComfyUI (Recomendado pela NVIDIA)
 
-ComfyUI estêÂ¡ instalado e configurado com custom nodes para LTX-2:
+ComfyUI está instalado e configurado com custom nodes para LTX-2:
 
 ```bash
 # Ativar ambiente
 source comfyui-env/bin/activate
 
-# Iniciar servidor (requer resolver issue de memêÂ³ria)
+# Iniciar servidor (requer resolver issue de memória)
 cd ComfyUI
 python main.py --port 8188
 
 # Acessar: http://localhost:8188
 ```
 
-**LocalizaêÂ§êÂ£o dos modelos ComfyUI**:
+**Localização dos modelos ComfyUI**:
 - Checkpoint: `ComfyUI/models/checkpoints/ltx-2-19b-distilled.safetensors` (41GB)
 - Text Encoder: `ComfyUI/models/clip/gemma_3_12B_it_fp8_e4m3fn.safetensors` (6GB)
 - Projections: `ComfyUI/models/clip/ltx-2-19b-dev-fp4_projections_only.safetensors` (2.7GB)
@@ -378,7 +380,7 @@ API oficial da Lightricks instalada via pip:
 # Ativar ambiente
 source comfyui-env/bin/activate
 
-# Gerar vêÂ­deo via linha de comando
+# Gerar vídeo via linha de comando
 python -m ltx_pipelines.distilled \
   --checkpoint-path ComfyUI/models/checkpoints/ltx-2-19b-distilled.safetensors \
   --gemma-root ComfyUI/models/clip/ \
@@ -395,44 +397,44 @@ python -m ltx_pipelines.distilled \
 - `ltx-core`
 - `ltx-pipelines`
 
-## ê°Å¸Â§Âª Testes Realizados
+## 🧪 Testes Realizados
 
-### GeraêÂ§êÂ£o de VêÂ­deos (16/02/2026)
+### Geração de Vídeos (16/02/2026)
 
-Executado `generate_all_videos.py` com prompt: *"A cat walking on a beach at sunset, cARCKHÉtic camera movement, golden hour lighting, 4k quality"*
+Executado `generate_all_videos.py` com prompt: *"A cat walking on a beach at sunset, carckhetic camera movement, golden hour lighting, 4k quality"*
 
 **Resultados**:
 
 | Modelo | Status | Job ID | Detalhes |
 |--------|--------|--------|----------|
-| LTX-2 | ê¢ÂÂ¸ê¯Â¸Â Travado | ltx2-26252c62 | Carregamento iniciou (50%), depois timeout |
-| Wan 2.1 | ê¢ÂÅ Falhou | wan21-66eb1181 | torch.xpu AttributeError |
-| MAGI-1 | ê¢ÂÅ Falhou | magi1-5d8c2647 | Config.json sem model_type |
-| Waver | ê¢ÂÅ Falhou | waver-cf98097a | torch.xpu AttributeError |
+| LTX-2 | ⏸️ Travado | ltx2-26252c62 | Carregamento iniciou (50%), depois timeout |
+| Wan 2.1 | ❌ Falhou | wan21-66eb1181 | torch.xpu AttributeError |
+| MAGI-1 | ❌ Falhou | magi1-5d8c2647 | Config.json sem model_type |
+| Waver | ❌ Falhou | waver-cf98097a | torch.xpu AttributeError |
 
 **Log completo**: `generation_results.log`
 
-## ê°Å¸âºÂ ê¯Â¸Â Comandos êÅ¡teis
+## 🛠️ Comandos Úteis
 
 ### Docker Compose
 
 ```bash
-# Iniciar todos os serviêÂ§os
+# Iniciar todos os serviços
 docker-compose up -d
 
-# Parar todos os serviêÂ§os
+# Parar todos os serviços
 docker-compose down
 
-# Rebuild de um serviêÂ§o especêÂ­fico
+# Rebuild de um serviço específico
 docker-compose build ltx2
 
-# Restart de um serviêÂ§o
+# Restart de um serviço
 docker-compose restart wan21
 
 # Ver logs
 docker-compose logs -f
 
-# Escalar serviêÂ§o (nêÂ£o recomendado para GPUs)
+# Escalar serviço (não recomendado para GPUs)
 docker-compose up -d --scale waver=2
 ```
 
@@ -463,16 +465,16 @@ docker-compose down
 # Remover volumes (CUIDADO: apaga modelos!)
 docker-compose down -v
 
-# Limpar imagens nêÂ£o utilizadas
+# Limpar imagens não utilizadas
 docker image prune -a
 
 # Limpar tudo (CUIDADO!)
 docker system prune -a --volumes
 ```
 
-## ê°Å¸Ââº Troubleshooting
+## 🐛 Troubleshooting
 
-### Container nêÂ£o inicia
+### Container não inicia
 
 ```bash
 # Verificar logs
@@ -485,13 +487,13 @@ nvidia-smi
 docker run --rm --gpus all nvidia/cuda:12.3.0-base-ubuntu22.04 nvidia-smi
 ```
 
-### Modelo nêÂ£o carrega
+### Modelo não carrega
 
 ```bash
 # Verificar se modelo existe
 docker volume inspect videosdgx_models
 
-# Verificar permissêÂµes
+# Verificar permissões
 docker exec videosdgx-ltx2 ls -la /models/ltx2
 
 # Verificar logs de carregamento
@@ -501,10 +503,10 @@ docker-compose logs ltx2 | grep "Carregando"
 ### Out of Memory
 
 ```bash
-# Verificar memêÂ³ria GPU
+# Verificar memória GPU
 nvidia-smi
 
-# Descarregar modelos nêÂ£o usados
+# Descarregar modelos não usados
 curl -X POST http://localhost:8001/unload
 curl -X POST http://localhost:8002/unload
 
@@ -514,12 +516,12 @@ docker-compose restart ltx2
 
 ### Performance lenta
 
-1. Verificar se modelo estêÂ¡ carregado: `curl http://localhost:8001/ready`
+1. Verificar se modelo está carregado: `curl http://localhost:8001/ready`
 2. Verificar fila: `curl http://localhost:8001/queue/status`
-3. Verificar mêÂ©tricas: `curl http://localhost:8001/metrics`
-4. Ajustar nêÂºmero de inference steps nas configs
+3. Verificar métricas: `curl http://localhost:8001/metrics`
+4. Ajustar número de inference steps nas configs
 
-### ê¢Å¡Â ê¯Â¸Â Erros Conhecidos e SoluêÂ§êÂµes
+### ⚠️ Erros Conhecidos e Soluções
 
 #### 1. torch.xpu AttributeError (Wan 2.1, Waver)
 
@@ -530,12 +532,12 @@ AttributeError: module 'torch' has no attribute 'xpu'
 
 **Causa**: Bibliotecas tentando detectar Intel XPU em ambiente ARM64 + CUDA
 
-**SoluêÂ§êÂµes tentadas**:
-- ê¢ÂÅ Environment variables (`ACCELERATE_USE_XPU=0`)
-- ê¢ÂÅ Monkey-patching `torch.xpu`
-- ê¢ÂÂ³ **SoluêÂ§êÂ£o necessêÂ¡ria**: Patch no cêÂ³digo de inicializaêÂ§êÂ£o dos containers
+**Soluções tentadas**:
+- ❌ Environment variables (`ACCELERATE_USE_XPU=0`)
+- ❌ Monkey-patching `torch.xpu`
+- ⏳ **Solução necessária**: Patch no código de inicialização dos containers
 
-**Workaround temporêÂ¡rio**:
+**Workaround temporário**:
 ```python
 # Adicionar antes de imports de diffusers/accelerate
 import torch
@@ -556,7 +558,7 @@ RuntimeError: CUDA out of memory. Tried to allocate X GB
 
 **Causa**: Processo root (PID 2351379) consumindo 117GB/120GB VRAM
 
-**SoluêÂ§êÂ£o**:
+**Solução**:
 ```bash
 # Requer sudo
 sudo kill -9 2351379
@@ -564,7 +566,7 @@ sudo sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'
 nvidia-smi
 ```
 
-**VerificaêÂ§êÂ£o**:
+**Verificação**:
 ```bash
 # Mostrar processos usando GPU
 fuser -v /dev/nvidia*
@@ -578,15 +580,15 @@ ps aux | grep 2351379
 Unrecognized model in /models/magi1. Should have a `model_type` key in its config.json
 ```
 
-**Causa**: Download incompleto ou configuraêÂ§êÂ£o ausente
+**Causa**: Download incompleto ou configuração ausente
 
-**SoluêÂ§êÂ£o**:
+**Solução**:
 ```bash
 # Verificar integridade do download
 docker exec videosdgx-magi1 ls -lah /models/magi1/
 docker exec videosdgx-magi1 cat /models/magi1/config.json
 
-# Re-download se necessêÂ¡rio
+# Re-download se necessário
 docker exec videosdgx-magi1 huggingface-cli download SandAI-org/MAGI-1 --local-dir /models/magi1
 ```
 
@@ -594,27 +596,27 @@ docker exec videosdgx-magi1 huggingface-cli download SandAI-org/MAGI-1 --local-d
 
 **Sintoma**: Carregamento trava em 50% (4/8 checkpoint shards)
 
-**DiagnêÂ³stico**:
+**Diagnóstico**:
 ```bash
 # Verificar logs detalhados
 docker logs videosdgx-ltx2 --tail 200
 
-# Verificar uso de memêÂ³ria durante carregamento
+# Verificar uso de memória durante carregamento
 docker stats videosdgx-ltx2
 
-# Verificar se processo estêÂ¡ travado ou apenas lento
+# Verificar se processo está travado ou apenas lento
 docker exec videosdgx-ltx2 ps aux
 ```
 
-**PossêÂ­veis causas**:
+**Possíveis causas**:
 - OOM durante carregamento de shards grandes
 - Deadlock em carregamento multi-threaded
-- Timeout muito curto nas requisiêÂ§êÂµes
+- Timeout muito curto nas requisições
 
-**SoluêÂ§êÂ£o**:
+**Solução**:
 ```bash
 # Aumentar timeout no check_jobs_status.py
-max_iterations = 120  # 20 minutos ao invêÂ©s de 10
+max_iterations = 120  # 20 minutos ao invés de 10
 
 # Ou restart do container
 docker-compose restart ltx2
@@ -624,104 +626,100 @@ docker-compose restart ltx2
 
 **Erro**: `403 Client Error: Forbidden for url: google/gemma-3-12b-it`
 
-**SoluêÂ§êÂ£o aplicada**: Usar modelo alternativo nêÂ£o-gated
+**Solução aplicada**: Usar modelo alternativo não-gated
 ```bash
 # Baixado: GitMylo/LTX-2-comfy_gemma_fp8_e4m3fn
-# LocalizaêÂ§êÂ£o: ComfyUI/models/clip/gemma_3_12B_it_fp8_e4m3fn.safetensors
+# Localização: ComfyUI/models/clip/gemma_3_12B_it_fp8_e4m3fn.safetensors
 ```
 
-## ê°Å¸âÅ¡ Estrutura de Arquivos
+## 📚 Estrutura de Arquivos
 
 ```
-arckhe-videosdgx/
-ê¢âÅê¢ââ¬ê¢ââ¬ common/                    # CêÂ³digo compartilhado (Docker)
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ base.Dockerfile        # Base image com CUDA + PyTorch
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ api_base.py            # Framework FastAPI
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ model_loader.py        # Gerenciador de modelos
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ utils.py               # Utilidades (logging, metrics)
-ê¢âÅê¢ââ¬ê¢ââ¬ ltx2/                      # LTX-2 container especêÂ­fico
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ Dockerfile
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ app.py
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ model_config.py
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ requirements.txt
-ê¢âÅê¢ââ¬ê¢ââ¬ wan21/                     # Wan 2.1 container
-ê¢âÅê¢ââ¬ê¢ââ¬ magi1/                     # MAGI-1 container
-ê¢âÅê¢ââ¬ê¢ââ¬ waver/                     # Waver container
-ê¢âÅê¢ââ¬ê¢ââ¬ scripts/                   # Scripts de utilidade
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ download_models.sh
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ health_check.py
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ benchmark.py
-ê¢âÅê¢ââ¬ê¢ââ¬ ComfyUI/                   # ComfyUI installation
-ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ models/
-ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ checkpoints/       # LTX-2 checkpoint (41GB)
-ê¢ââ   ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ clip/              # Gemma FP8 encoder (6GB) + projections (2.7GB)
-ê¢ââ   ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ vae/               # Audio VAE (208MB)
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ custom_nodes/
-ê¢ââ       ê¢âÅê¢ââ¬ê¢ââ¬ ComfyUI-LTXVideo/  # LTX-2 custom node
-ê¢ââ       ê¢ââê¢ââ¬ê¢ââ¬ MAGI-1/            # MAGI-1 custom node
-ê¢âÅê¢ââ¬ê¢ââ¬ LTX-2/                     # RepositêÂ³rio oficial Lightricks
-ê¢ââ   ê¢ââê¢ââ¬ê¢ââ¬ src/ltx_pipelines/     # API Python direta
-ê¢âÅê¢ââ¬ê¢ââ¬ comfyui-env/               # Python venv (PyTorch 2.10.0+cu130)
-ê¢âÅê¢ââ¬ê¢ââ¬ docker-compose.yml         # OrquestraêÂ§êÂ£o dos 4 containers
-ê¢âÅê¢ââ¬ê¢ââ¬ .env                       # ConfiguraêÂ§êÂµes de ambiente
-ê¢âÅê¢ââ¬ê¢ââ¬ generate_all_videos.py    # Script de teste - submete jobs para todos os modelos
-ê¢âÅê¢ââ¬ê¢ââ¬ check_jobs_status.py      # Script de monitoramento de jobs
-ê¢âÅê¢ââ¬ê¢ââ¬ test_ltx2_direct.py        # Teste LTX-2 via Python API
-ê¢âÅê¢ââ¬ê¢ââ¬ test_ltx2_cpu.py           # Teste LTX-2 em CPU (fallback)
-ê¢âÅê¢ââ¬ê¢ââ¬ generation_results.log     # Log dos testes executados
-ê¢âÅê¢ââ¬ê¢ââ¬ CLAUDE.md                  # InstruêÂ§êÂµes para Claude Code
-ê¢âÅê¢ââ¬ê¢ââ¬ ARCHITECTURE.md            # DocumentaêÂ§êÂ£o da arquitetura
-ê¢âÅê¢ââ¬ê¢ââ¬ QUICKSTART.md              # Guia rêÂ¡pido de inêÂ­cio
-ê¢âÅê¢ââ¬ê¢ââ¬ PROJECT_SUMMARY.md         # Resumo do projeto
-ê¢âÅê¢ââ¬ê¢ââ¬ CHANGELOG.md               # HistêÂ³rico de mudanêÂ§as
-ê¢ââê¢ââ¬ê¢ââ¬ README.md                  # Este arquivo
+VideosDGX/
+├── common/                    # Código compartilhado (Docker)
+│   ├── base.Dockerfile        # Base image com CUDA + PyTorch
+│   ├── api_base.py            # Framework FastAPI
+│   ├── model_loader.py        # Gerenciador de modelos
+│   └── utils.py               # Utilidades (logging, metrics)
+├── ltx2/                      # LTX-2 container específico
+│   ├── Dockerfile
+│   ├── app.py
+│   ├── model_config.py
+│   └── requirements.txt
+├── wan21/                     # Wan 2.1 container
+├── magi1/                     # MAGI-1 container
+├── waver/                     # Waver container
+├── scripts/                   # Scripts de utilidade
+│   ├── download_models.sh
+│   ├── health_check.py
+│   └── benchmark.py
+├── ComfyUI/                   # ComfyUI installation
+│   ├── models/
+│   │   ├── checkpoints/       # LTX-2 checkpoint (41GB)
+│   │   ├── clip/              # Gemma FP8 encoder (6GB) + projections (2.7GB)
+│   │   └── vae/               # Audio VAE (208MB)
+│   └── custom_nodes/
+│       ├── ComfyUI-LTXVideo/  # LTX-2 custom node
+│       └── MAGI-1/            # MAGI-1 custom node
+├── LTX-2/                     # Repositório oficial Lightricks
+│   └── src/ltx_pipelines/     # API Python direta
+├── comfyui-env/               # Python venv (PyTorch 2.10.0+cu130)
+├── docker-compose.yml         # Orquestração dos 4 containers
+├── .env                       # Configurações de ambiente
+├── generate_all_videos.py    # Script de teste - submete jobs para todos os modelos
+├── check_jobs_status.py      # Script de monitoramento de jobs
+├── test_ltx2_direct.py        # Teste LTX-2 via Python API
+├── test_ltx2_cpu.py           # Teste LTX-2 em CPU (fallback)
+├── generation_results.log     # Log dos testes executados
+├── CLAUDE.md                  # Instruções para Claude Code
+├── ARCHITECTURE.md            # Documentação da arquitetura
+├── QUICKSTART.md              # Guia rápido de início
+├── PROJECT_SUMMARY.md         # Resumo do projeto
+├── CHANGELOG.md               # Histórico de mudanças
+└── README.md                  # Este arquivo
 ```
 
 **Volumes Docker**:
 ```
 videosdgx_models/
-ê¢âÅê¢ââ¬ê¢ââ¬ ltx2/           # 293GB - RepositêÂ³rio completo HuggingFace
-ê¢âÅê¢ââ¬ê¢ââ¬ wan21/          # 65GB  - Modelo Wan 2.1 completo
-ê¢âÅê¢ââ¬ê¢ââ¬ magi1/          # Em download
-ê¢ââê¢ââ¬ê¢ââ¬ waver/          # Modelo Waver 1.0
+├── ltx2/           # 293GB - Repositório completo HuggingFace
+├── wan21/          # 65GB  - Modelo Wan 2.1 completo
+├── magi1/          # Em download
+└── waver/          # Modelo Waver 1.0
 
-videosdgx_outputs/  # VêÂ­deos gerados pelos containers
+videosdgx_outputs/  # Vídeos gerados pelos containers
 ```
 
-## ê°Å¸âÂ SeguranêÂ§a
+## 🔐 Segurança
 
-- **Sem exposiêÂ§êÂ£o externa**: Por padrêÂ£o, APIs sêÂ³ acessêÂ­veis via localhost
+- **Sem exposição externa**: Por padrão, APIs só acessíveis via localhost
 - **Volumes isolados**: Cada container tem acesso controlado
-- **Sem root**: Containers rodam com usuêÂ¡rio nêÂ£o-privilegiado (TODO)
+- **Sem root**: Containers rodam com usuário não-privilegiado (TODO)
 - **Secrets**: Use Docker secrets para credenciais HuggingFace
 
-## ê°Å¸âË PrêÂ³ximos Passos
+## 📈 Próximos Passos
 
 - [ ] Adicionar frontend web
-- [ ] Implementar autenticaêÂ§êÂ£o JWT
-- [ ] Sistema de cache de vêÂ­deos
+- [ ] Implementar autenticação JWT
+- [ ] Sistema de cache de vídeos
 - [ ] Auto-scaling baseado em demanda
 - [ ] Prometheus + Grafana para monitoramento
 - [ ] CI/CD pipeline
 - [ ] Fine-tuning de modelos
-- [ ] Suporte a mêÂºltiplas GPUs
+- [ ] Suporte a múltiplas GPUs
 
-## ê°Å¸ââ LicenêÂ§a
+## 📄 Licença
 
-Este projeto êÂ© fornecido como estêÂ¡, para uso no DGX Spark 2026.
+Este projeto é fornecido como está, para uso no DGX Spark 2026.
 
-## ê°Å¸Â¤Â Contribuindo
+## 🤝 Contribuindo
 
-ContribuiêÂ§êÂµes sêÂ£o bem-vindas! Por favor, abra uma issue primeiro para discutir mudanêÂ§as maiores.
+Contribuições são bem-vindas! Por favor, abra uma issue primeiro para discutir mudanças maiores.
 
-## ê°Å¸âÅ¾ Suporte
+## 📞 Suporte
 
-Para problemas, abra uma issue neste repositêÂ³rio.
+Para problemas, abra uma issue neste repositório.
 
 ---
 
 **DGX Spark 2026** | 128GB Unified Memory | ~1 PFLOP FP4 Performance
-
----
-
-Projeto  - ARCKHÉe
